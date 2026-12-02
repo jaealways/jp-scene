@@ -2702,7 +2702,10 @@ function renderEnd(){const c=$('endCard');
  if(eStep===0){const k=endQ[eIdx];const right=romUnit(k);const pool=[...new Set(window.__kpool.map(romUnit))].filter(r=>r!==right).sort(()=>Math.random()-.5).slice(0,3);const opts=[right,...pool].sort(()=>Math.random()-.5);
   c.innerHTML=`<p class="step-h">마무리 1 · 오늘의 글자 ${eIdx+1} / ${endQ.length}</p><p class="big">이 글자, 어떻게 읽어요?</p><div class="kana">${k}</div><div class="opts">${opts.map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div><div class="gap"></div><button class="btn wide" id="eNext" hidden>다음 ›</button>`;
   c.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const okk=b.dataset.o===right;if(okk)eOk++;st.ks[k]=okk?Math.min(2,(st.ks[k]||0)+1):Math.min(-1,(st.ks[k]||0)-1);kQuiz(k,okk);logEv('quiz',-1,k,okk?1:0,b.dataset.o);save();c.querySelectorAll('[data-o]').forEach(x=>{x.classList.add(x.dataset.o===right?'right':'wrong');x.disabled=true});$('eNext').hidden=false};
-  $('eNext').onclick=()=>{eIdx++;if(eIdx>=endQ.length){finishScene();return}renderEnd()};return}
+  $('eNext').onclick=()=>{eIdx++;if(eIdx>=endQ.length){eStep=2;eIdx=0}renderEnd()};return}
+ if(eStep===2){c.innerHTML=`<p class="step-h">마무리 2 · 자막 없이</p><p class="big">이제 장면을 자막 없이 다시 쭉 봐요</p><p class="sub">처음보다 들리는 말이 늘었는지 느껴 봐요</p><div class="gap"></div><button class="btn pri wide" id="eWhole">▶ 자막 없이 쭉 보기</button><div class="gap"></div><button class="btn wide" id="eNext">건너뛰고 끝내기 ›</button>`;
+  $('eWhole').onclick=()=>{setCover(true);$('eWhole').textContent='보는 중';seg(S.a,S.b,()=>{setCover(false);finishScene()})};
+  $('eNext').onclick=()=>{stopSeg();setCover(false);finishScene()};return}
 }
 /* 퀴즈까지 끝나면 바로 완료: 기록 남기고 장면 고르기로 돌아감 */
 function finishScene(){stopSeg();setCover(false);const ok=L.filter((_,k)=>st.m[k]==='ok').length;
