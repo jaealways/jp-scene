@@ -2707,7 +2707,7 @@ function renderEnd(){const c=$('endCard');
 /* 퀴즈까지 끝나면 바로 완료: 기록 남기고 장면 고르기로 돌아감 */
 function finishScene(){stopSeg();setCover(false);const ok=L.filter((_,k)=>st.m[k]==='ok').length;
  st.done=Date.now();st.doneDay=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
- const sum={t:S.t,s:S.s,n:L.length,ok,again:L.map((_,k)=>k).filter(k=>st.m[k]==='again').map(k=>plain(L[k][2])),lines:L.map(l=>plain(l[2])),kana:endQ.length,kanaOk:eOk};
+ const sum={t:S.t,s:S.s,n:L.length,ok,again:L.map((_,k)=>k).filter(k=>st.m[k]==='again').map(k=>plain(L[k][2])),lines:L.flatMap(l=>(l[7]||[[l[0],l[1],l[2],l[3],l[4]]]).map(x=>[plain(x[2]),x[3],x[4]])),kana:endQ.length,kanaOk:eOk};
  logEv('done',-1,'kana',eOk,JSON.stringify(sum));save();flush();
  setTimeout(()=>{$('back').click()},400)}
 render();
