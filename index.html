@@ -2710,8 +2710,11 @@ function renderEnd(){const c=$('endCard');
 /* 퀴즈까지 끝나면 바로 완료: 기록 남기고 장면 고르기로 돌아감 */
 function finishScene(){stopSeg();setCover(false);const ok=L.filter((_,k)=>st.m[k]==='ok').length;
  st.done=Date.now();st.doneDay=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
- const sum={t:S.t,s:S.s,n:L.length,ok,again:L.map((_,k)=>k).filter(k=>st.m[k]==='again').map(k=>plain(L[k][2])),lines:L.flatMap(l=>(l[7]||[[l[0],l[1],l[2],l[3],l[4]]]).map(x=>[plain(x[2]),x[3],x[4]])),kana:endQ.length,kanaOk:eOk};
- logEv('done',-1,'kana',eOk,JSON.stringify(sum));save();flush();
+ const ag=L.map((_,k)=>k).filter(k=>st.m[k]==='again');
+ /* 시트가 extra 를 200자에서 자르므로 done 은 짧게, 문장은 한 줄씩 dline 으로(key 일본어 · val 뜻 · extra 로마자) */
+ logEv('done',-1,'kana',eOk,JSON.stringify({s:S.s.split(' · ')[0],ok,again:ag}).slice(0,190));
+ L.forEach((l,k)=>(l[7]||[[l[0],l[1],l[2],l[3],l[4]]]).forEach(x=>logEv('dline',k,plain(x[2]).slice(0,120),String(x[4]).slice(0,120),String(x[3]).slice(0,190))));
+ save();flush();
  setTimeout(()=>{$('back').click()},400)}
 render();
 window.__scene={L,st,get plays(){return plays},get player(){return player},get auto(){return auto},romWord,lineHtml};
