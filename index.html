@@ -2524,8 +2524,8 @@ const vOf=id=>SCENES[id].v||id;
 window.addEventListener('hashchange',()=>location.reload());
 document.getElementById('back').textContent=VLIST?'‹ 영상 고르기':LIST?'‹ 일본어':'‹ 장면 고르기';
 document.getElementById('back').onclick=()=>{ if(VLIST){location.hash='';return} if(!LIST){const sv=SCENES[HASH];const n=Object.keys(SCENES).filter(k=>vOf(k)===vOf(HASH)).length;location.hash=(sv.v&&n>1)?'V:'+sv.v:'';return} if(history.length>1){history.back();setTimeout(()=>{location.href=APP},500)}else{try{window.close()}catch(e){} setTimeout(()=>{location.href=APP},300)} };
-function sceneState(id){let o={};try{o=JSON.parse(localStorage.getItem('jpscene2.'+id)||'{}')}catch(e){}const n=SCENES[id].L.length;const ok=Object.values(o.m||{}).filter(x=>x==='ok').length;const due=Object.values(o.due||{}).filter(t=>t<=Date.now()).length;return {n,ok,due,started:!!(o.visits)}}
-function chipOf(x){return x.due?`<span class="lchip due">다시 볼 말 ${x.due}</span>`:!x.started?`<span class="lchip go">새 장면</span>`:x.ok>=x.n?`<span class="lchip ok">입에 붙음</span>`:`<span class="lchip">${x.ok}/${x.n}</span>`}
+function sceneState(id){let o={};try{o=JSON.parse(localStorage.getItem('jpscene3.'+id)||localStorage.getItem('jpscene2.'+id)||'{}')}catch(e){}const n=SCENES[id].L.length;const ok=Object.values(o.m||{}).filter(x=>x==='ok').length;const due=Object.values(o.due||{}).filter(t=>t<=Date.now()).length;const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);return {n,ok,due,started:!!(o.visits),done:o.doneDay===today}}
+function chipOf(x){return x.done?`<span class="lchip ok">오늘 완료</span>`:x.due?`<span class="lchip due">다시 볼 말 ${x.due}</span>`:!x.started?`<span class="lchip go">새 장면</span>`:x.ok>=x.n?`<span class="lchip ok">입에 붙음</span>`:`<span class="lchip">${x.ok}/${x.n}</span>`}
 function renderList(){document.body.classList.add('list');['p-intro','p-lines','p-end'].forEach(x=>{const e=document.getElementById(x);if(e)e.hidden=true});
  const ids=Object.keys(SCENES);const all=ids.map((id,i)=>({id,i,v:vOf(id),...sceneState(id)}));const P=document.getElementById('p-list');
  if(VLIST){const mine=all.filter(x=>x.v===VLIST);if(!mine.length){document.getElementById('vt').textContent='장면 준비 중';document.getElementById('vs').textContent='이 영상 장면은 일요일에 만들어져요';P.innerHTML='<div class="card"><p class="big">아직 장면이 없어요</p><p class="sub">‹ 영상 고르기에서 다른 영상을 골라 봐요</p></div>';P.hidden=false;return}const S0=SCENES[mine[0].id];
@@ -2693,32 +2693,23 @@ async function runAuto(tok){
 $('auto').onclick=()=>{if(auto){stopAuto();stopSeg();return}auto=true;autoTok++;$('auto').classList.add('on');$('auto').setAttribute('aria-pressed','true');clearTimeout(preTimer);stopSeg();runAuto(autoTok)};
 
 /* 3 장면 끝: 글자 3개 → 떠올리기 → 자막 없이 쭉 → 끝 */
-let endQ=[],eStep=0,eIdx=0;
+let endQ=[],eStep=0,eIdx=0,eOk=0;
 function sceneKana(){const c={};L.forEach(l=>{[...plain(l[2])].forEach(ch=>{if(/[ぁ-ゖァ-ヶ]/.test(ch)&&!'ゃゅょぁぃぅぇぉっャュョァィゥェォッをん'.includes(ch))c[ch]=(c[ch]||0)+1})});return c}
 function pickKana(){const tapped=Object.entries(st.ks).filter(x=>x[1]<0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);const all=Object.keys(sceneKana());const tgt=all.filter(k=>kState(k)==='target');const out=[...new Set(tapped.concat(tgt.sort(()=>Math.random()-.5)))].slice(0,3);for(const k of all.sort(()=>Math.random()-.5)){if(out.length>=3)break;if(!out.includes(k))out.push(k)}return {out,all,fromTap:tapped.length>0}}
 function home3(raw){const src=[];L.forEach((l,k)=>{(l[7]||[[l[0],l[1],l[2],l[3],l[4]]]).forEach(x=>src.push({x,ok:st.m[k]==='ok'}))});const pick=src.filter(s=>plain(s.x[2]).length>=4).slice(0,3);return pick.map(s=>raw?`${plain(s.x[2])} (${s.x[3]})`:`${plain(s.x[2])}<br><span style="color:var(--ink3)">${s.x[3]} · ${s.x[4]}</span>`).join(raw?'\n':'<br>')}
-function toEnd(){stopSeg();setCover(false);logEv("end",-1,"ok",L.filter((_,k)=>st.m[k]==="ok").length);flush();const p=pickKana();endQ=p.out;window.__kpool=p.all;eStep=0;eIdx=0;show('end');renderEnd()}
+function toEnd(){stopSeg();setCover(false);logEv("end",-1,"ok",L.filter((_,k)=>st.m[k]==="ok").length);flush();const p=pickKana();endQ=p.out;window.__kpool=p.all;eStep=0;eIdx=0;eOk=0;show('end');renderEnd()}
 function renderEnd(){const c=$('endCard');
  if(eStep===0){const k=endQ[eIdx];const right=romUnit(k);const pool=[...new Set(window.__kpool.map(romUnit))].filter(r=>r!==right).sort(()=>Math.random()-.5).slice(0,3);const opts=[right,...pool].sort(()=>Math.random()-.5);
   c.innerHTML=`<p class="step-h">마무리 1 · 오늘의 글자 ${eIdx+1} / ${endQ.length}</p><p class="big">이 글자, 어떻게 읽어요?</p><div class="kana">${k}</div><div class="opts">${opts.map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div><div class="gap"></div><button class="btn wide" id="eNext" hidden>다음 ›</button>`;
-  c.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const okk=b.dataset.o===right;st.ks[k]=okk?Math.min(2,(st.ks[k]||0)+1):Math.min(-1,(st.ks[k]||0)-1);kQuiz(k,okk);logEv('quiz',-1,k,okk?1:0,b.dataset.o);save();c.querySelectorAll('[data-o]').forEach(x=>{x.classList.add(x.dataset.o===right?'right':'wrong');x.disabled=true});$('eNext').hidden=false};
-  $('eNext').onclick=()=>{eIdx++;if(eIdx>=endQ.length){eStep=1;eIdx=0}renderEnd()};return}
- if(eStep===1){const ag=L.map((_,k)=>k).filter(k=>st.m[k]==='again');if(!ag.length){eStep=2;renderEnd();return}
-  const k=ag[eIdx];const l=L[k];
-  c.innerHTML=`<p class="step-h">마무리 2 · 다시 볼 말 떠올리기 ${eIdx+1} / ${ag.length}</p><p class="big">${l[4]}</p><p class="sub">이 뜻을 일본어로 속으로 말해 봐요</p><div class="ja" id="eja" style="visibility:hidden">${rubyHtml(l[2])}</div><div class="gap"></div><button class="btn pri wide" id="eChk">원래 목소리로 맞춰 보기</button><div class="opts" id="eGrade" style="grid-template-columns:1fr 1fr 1fr;margin-top:var(--s3)" hidden><button class="btn" data-g="2">바로</button><button class="btn" data-g="1">겨우</button><button class="btn" data-g="0">안 떠올랐어</button></div>`;
-  $('eChk').onclick=()=>{$('eja').style.visibility='visible';$('eGrade').hidden=false;seg(Math.max(0,l[0]-0.15),l[1]+0.25)};
-  $('eGrade').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g;
-   if(g===2){bump(k,1);const bx=Math.min(4,((st.dueBox||{})[k]||0)+1);st.dueBox=Object.assign({},st.dueBox,{[k]:bx});st.due[k]=Date.now()+IV[bx]*DAY}
-   else if(g===1){st.due[k]=Date.now()+DAY}
-   else{st.str[k]=0;st.dueBox=Object.assign({},st.dueBox,{[k]:0});st.due[k]=Date.now()+DAY}
-   logEv('recall',k,'grade',g);save();stopSeg();eIdx++;if(eIdx>=ag.length){eStep=2;eIdx=0}renderEnd()};return}
- if(eStep===2){c.innerHTML=`<p class="step-h">마무리 3 · 자막 없이</p><p class="big">이제 장면을 자막 없이 다시 쭉 봐요</p><p class="sub">처음보다 들리는 말이 늘었는지 느껴 봐요</p><div class="gap"></div><button class="btn pri wide" id="eWhole">▶ 자막 없이 쭉 보기</button><div class="gap"></div><button class="btn wide" id="eNext">건너뛰기 ›</button>`;
-  $('eWhole').onclick=()=>{setCover(true);$('eWhole').textContent='보는 중';seg(S.a,S.b,()=>{setCover(false);eStep=3;renderEnd()})};
-  $('eNext').onclick=()=>{stopSeg();setCover(false);eStep=3;renderEnd()};return}
- const ok=L.filter((_,k)=>st.m[k]==='ok').length;const saved=Object.keys(st.saved).length;
- c.innerHTML=`<p class="step-h">끝</p><p class="big">입에 붙은 문장</p><div class="cnt">${ok}<span style="font-size:var(--fs-3);color:var(--ink3)"> / ${L.length}개</span></div><p class="sub">${saved?`담아 둔 말 ${saved}개는 내일부터 이 장면을 열면 먼저 나와요`:'다시 볼 말은 내일 이 장면을 열면 먼저 나와요'}</p><div class="gap"></div><div class="gate"><p class="gq"><b>집에서 3분</b> · 앱에서 이 장면을 처음부터 끝까지 말해 봐요 · 맞은 곳은 점점 가려져요</p><p class="gh" id="hm3">${home3()}</p><a class="btn sm wide" id="hmSay" href="${APP}#say:${encodeURIComponent(sceneId)}" target="_blank" rel="noopener">앱에서 말해 보기</a></div><div class="gap"></div><button class="btn pri wide" id="eAgain">문장으로 돌아가기</button><div class="gap"></div><button class="btn wide" id="eTop">처음부터</button>`;
- $('hmSay').onclick=()=>logEv('home',-1,'say',1);$('eAgain').onclick=()=>{show('lines');go(0)};$('eTop').onclick=()=>{st.i=0;save();show('intro')};
+  c.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const okk=b.dataset.o===right;if(okk)eOk++;st.ks[k]=okk?Math.min(2,(st.ks[k]||0)+1):Math.min(-1,(st.ks[k]||0)-1);kQuiz(k,okk);logEv('quiz',-1,k,okk?1:0,b.dataset.o);save();c.querySelectorAll('[data-o]').forEach(x=>{x.classList.add(x.dataset.o===right?'right':'wrong');x.disabled=true});$('eNext').hidden=false};
+  $('eNext').onclick=()=>{eIdx++;if(eIdx>=endQ.length){finishScene();return}renderEnd()};return}
 }
+/* 퀴즈까지 끝나면 바로 완료: 기록 남기고 장면 고르기로 돌아감 */
+function finishScene(){stopSeg();setCover(false);const ok=L.filter((_,k)=>st.m[k]==='ok').length;
+ st.done=Date.now();st.doneDay=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+ const sum={t:S.t,s:S.s,n:L.length,ok,again:L.map((_,k)=>k).filter(k=>st.m[k]==='again').map(k=>plain(L[k][2])),lines:L.map(l=>plain(l[2])),kana:endQ.length,kanaOk:eOk};
+ logEv('done',-1,'kana',eOk,JSON.stringify(sum));save();flush();
+ setTimeout(()=>{$('back').click()},400)}
 render();
 window.__scene={L,st,get plays(){return plays},get player(){return player},get auto(){return auto},romWord,lineHtml};
 }
