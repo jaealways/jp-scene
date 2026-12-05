@@ -2521,13 +2521,15 @@ const APP='https://claude.ai/artifact/GzsiTVer3f5bMfRdraSETH';
 const VLIST=HASH.startsWith('V:')?HASH.slice(2):'';
 const LIST=!HASH||!SCENES[HASH];
 const vOf=id=>SCENES[id].v||id;
+/* 목록에서 숨기는 영상(R-1205-miku · 2026-12-05 miku 채널 지금은 뺌) */
+const HIDE_V=new Set(['6sXi6EnaB60','i_0DcE-2Los']);
 window.addEventListener('hashchange',()=>location.reload());
 document.getElementById('back').textContent=VLIST?'‹ 영상 고르기':LIST?'‹ 일본어':'‹ 장면 고르기';
 document.getElementById('back').onclick=()=>{ if(VLIST){location.hash='';return} if(!LIST){const sv=SCENES[HASH];const n=Object.keys(SCENES).filter(k=>vOf(k)===vOf(HASH)).length;location.hash=(sv.v&&n>1)?'V:'+sv.v:'';return} if(history.length>1){history.back();setTimeout(()=>{location.href=APP},500)}else{try{window.close()}catch(e){} setTimeout(()=>{location.href=APP},300)} };
 function sceneState(id){let o={};try{o=JSON.parse(localStorage.getItem('jpscene3.'+id)||localStorage.getItem('jpscene2.'+id)||'{}')}catch(e){}const n=SCENES[id].L.length;const ok=Object.values(o.m||{}).filter(x=>x==='ok').length;const due=Object.values(o.due||{}).filter(t=>t<=Date.now()).length;const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);return {n,ok,due,started:!!(o.visits),done:o.doneDay===today}}
 function chipOf(x){return x.done?`<span class="lchip ok">오늘 완료</span>`:x.due?`<span class="lchip due">다시 볼 말 ${x.due}</span>`:!x.started?`<span class="lchip go">새 장면</span>`:x.ok>=x.n?`<span class="lchip ok">입에 붙음</span>`:`<span class="lchip">${x.ok}/${x.n}</span>`}
 function renderList(){document.body.classList.add('list');['p-intro','p-lines','p-end'].forEach(x=>{const e=document.getElementById(x);if(e)e.hidden=true});
- const ids=Object.keys(SCENES);const all=ids.map((id,i)=>({id,i,v:vOf(id),...sceneState(id)}));const P=document.getElementById('p-list');
+ const ids=Object.keys(SCENES).filter(k=>!HIDE_V.has(vOf(k)));const all=ids.map((id,i)=>({id,i,v:vOf(id),...sceneState(id)}));const P=document.getElementById('p-list');
  if(VLIST){const mine=all.filter(x=>x.v===VLIST);if(!mine.length){document.getElementById('vt').textContent='장면 준비 중';document.getElementById('vs').textContent='이 영상 장면은 일요일에 만들어져요';P.innerHTML='<div class="card"><p class="big">아직 장면이 없어요</p><p class="sub">‹ 영상 고르기에서 다른 영상을 골라 봐요</p></div>';P.hidden=false;return}const S0=SCENES[mine[0].id];
   document.getElementById('vt').textContent=S0.t;document.getElementById('vs').textContent=`장면 ${mine.length}개 · 20~30초씩 · 쉬운 말 위주`;
   P.innerHTML=mine.map((x,k)=>`<button class="lrow" data-id="${x.id}"><span class="tx"><b>장면 ${k+1} · ${SCENES[x.id].s.split(' · ')[0]}</b><em>${SCENES[x.id].s.split(' · ').slice(1).join(' · ')}</em></span>${chipOf(x)}</button>`).join('');
