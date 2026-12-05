@@ -2695,7 +2695,14 @@ $('auto').onclick=()=>{if(auto){stopAuto();stopSeg();return}auto=true;autoTok++;
 /* 3 장면 끝: 글자 3개 → 떠올리기 → 자막 없이 쭉 → 끝 */
 let endQ=[],eStep=0,eIdx=0,eOk=0;
 function sceneKana(){const c={};L.forEach(l=>{[...plain(l[2])].forEach(ch=>{if(/[ぁ-ゖァ-ヶ]/.test(ch)&&!'ゃゅょぁぃぅぇぉっャュョァィゥェォッをん'.includes(ch))c[ch]=(c[ch]||0)+1})});return c}
-function pickKana(){const tapped=Object.entries(st.ks).filter(x=>x[1]<0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);const all=Object.keys(sceneKana());const tgt=all.filter(k=>kState(k)==='target');const out=[...new Set(tapped.concat(tgt.sort(()=>Math.random()-.5)))].slice(0,3);for(const k of all.sort(()=>Math.random()-.5)){if(out.length>=3)break;if(!out.includes(k))out.push(k)}return {out,all,fromTap:tapped.length>0}}
+/* 글자 고르기(R-1205-글자 · 2026-12-05): 3번 연속 맞춘 글자(KS.s>=3)는 묻지 않음 · 최근 누른 글자·틀린 글자·처음 보는 글자 먼저 · 오늘 이미 맞춘 글자는 뒤로 */
+function kPri(c){const k=KS[c]||{};const now=Date.now();if((k.s||0)>=3&&!(k.tap&&now-k.tap<7*864e5))return -1;
+ let p=0;if(k.tap&&now-k.tap<7*864e5)p+=4;if(k.qt&&!(k.s>0))p+=3;if(!k.qt)p+=2;if(k.qt&&k.s>0&&now-k.qt<864e5)p-=3;p-=(k.s||0);return p+Math.random()}
+function pickKana(){const all=Object.keys(sceneKana());const rank=a=>a.map(c=>[c,kPri(c)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ let out=rank(all).slice(0,3);
+ if(out.length<3){const wk=[...new Set([...kWeekChars()])].filter(c=>!all.includes(c));out=out.concat(rank(wk)).slice(0,3)}
+ if(out.length<3){const rest=all.filter(c=>!out.includes(c)).sort((a,b)=>((KS[a]||{}).qt||0)-((KS[b]||{}).qt||0));out=out.concat(rest).slice(0,3)}
+ return {out,all,fromTap:false}}
 function home3(raw){const src=[];L.forEach((l,k)=>{(l[7]||[[l[0],l[1],l[2],l[3],l[4]]]).forEach(x=>src.push({x,ok:st.m[k]==='ok'}))});const pick=src.filter(s=>plain(s.x[2]).length>=4).slice(0,3);return pick.map(s=>raw?`${plain(s.x[2])} (${s.x[3]})`:`${plain(s.x[2])}<br><span style="color:var(--ink3)">${s.x[3]} · ${s.x[4]}</span>`).join(raw?'\n':'<br>')}
 function toEnd(){stopSeg();setCover(false);logEv("end",-1,"ok",L.filter((_,k)=>st.m[k]==="ok").length);flush();const p=pickKana();endQ=p.out;window.__kpool=p.all;eStep=0;eIdx=0;eOk=0;show('end');renderEnd()}
 function renderEnd(){const c=$('endCard');
