@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>세 바퀴 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style id="app-css">
+/* 하루 디자인 v4 토큰 사본(index.html 과 같은 값) · 세 바퀴 시안 2026-12-25 */
+:root{color-scheme:dark;--bg:#17171C;--card:#222228;--band:#2A2A31;--ink:#EAEBEE;--ink2:#C3C8CE;--ink3:#9BA2AB;--accent-ink:#7CB2FF;--accent-soft:#132A42;--fill:#1B64DA;--pos:#1FC77E;--warn:#FFB020;--fs-1:26px;--fs-2:20px;--fs-3:18px;--fs-4:16px;--r-card:20px;--r-face:16px;--r-pill:999px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:var(--fs-4);line-height:1.55;letter-spacing:-.01em;-webkit-text-size-adjust:100%}
+button,a{font:inherit;color:inherit;border:0;background:none;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.top{padding-top:env(safe-area-inset-top)}
+.top a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;color:var(--ink3)}
+.box{position:relative;aspect-ratio:16/9;max-height:38vh;width:100%;max-width:620px;margin:0 auto;background:#000}
+.box>#yt,.box>iframe{position:absolute;inset:0;width:100%;height:100%}
+.cover{position:absolute;left:0;right:0;bottom:0;height:34%;background:var(--bg);display:none;pointer-events:none}
+.cover.on{display:block}
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:620px;margin:0 auto;padding:var(--s4) 20px calc(20px + env(safe-area-inset-bottom))}
+.laps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-bottom:var(--s4)}
+.laps span{text-align:center;padding:6px 0;border-radius:var(--r-pill);background:var(--band);color:var(--ink3)}
+.laps .on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.laps .done{color:var(--pos)}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--card);border-radius:var(--r-card);padding:var(--s5);min-height:230px}
+.cue{margin:0 0 var(--s3);color:var(--ink3)}
+.cue.me{color:var(--warn);font-weight:600}
+.ko{margin:0;font-size:var(--fs-1);font-weight:600;line-height:1.4;word-break:keep-all}
+.ko.small{font-size:var(--fs-3);font-weight:400;color:var(--ink2);margin-top:var(--s3)}
+.ja{font-size:var(--fs-1);font-weight:600;line-height:2.2}
+.ja ruby{margin-right:.34em;white-space:nowrap}
+.ja rt{font-size:var(--fs-4);font-weight:400;color:var(--ink3);letter-spacing:0}
+.ja .blank{color:transparent;background:var(--accent-soft);border-radius:7px}
+.ja .blank rt{color:transparent}
+.time{height:8px;border-radius:var(--r-pill);background:var(--band);margin-top:var(--s5);overflow:hidden}
+.time i{display:block;height:100%;width:100%;background:var(--warn);transform-origin:left}
+.foot{display:grid;gap:var(--s2);margin-top:var(--s4)}
+.foot.two{grid-template-columns:1fr 1fr}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 var(--s4);border-radius:var(--r-face);background:var(--band);font-weight:600}
+.btn.pri{background:var(--fill);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4}
+.btn:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><a href="./#V:5wFsaC93goI">‹ 장면 고르기</a></div>
+<div class="box"><div id="yt"></div><div class="cover" id="cover"></div></div>
+<main>
+ <div class="laps" id="laps"><span>듣기</span><span>겹치기</span><span>내 대사</span></div>
+ <div class="stage" id="stage" aria-live="off"></div>
+ <div class="foot" id="foot"></div>
+</main>
+<script>
+{
+/* 장면 데이터: index.html 5wFsaC93goI~04 와 같은 문장·시각. 낱말 = [읽기, 로마자] */
+const S={v:'5wFsaC93goI',a:994,t:'천장 높은 카페',L:[
+ {a:995.8,b:998.2,ko:'만약 내가 여기 근처에 살았으면',w:[['もし','moshi'],['わたしが','watashi ga'],['ここの','koko no'],['ちかくに','chikaku ni'],['すんでたら','sundetara']]},
+ {a:998.2,b:1000.4,ko:'매일 왔을 것 같다고 생각할 정도로',w:[['まいにち','mainichi'],['かよってる','kayotteru'],['だろうなって','darou na tte'],['おもうぐらい','omou gurai']]},
+ {a:1000.4,b:1002.4,ko:'분위기가 진짜 좋은 곳이었어',w:[['すごく','sugoku'],['ふんいきの','fun\'iki no'],['いい','ii'],['ばしょだった','basho datta']]},
+ {a:1002.4,b:1004.2,ko:'그리고 천장이 높았어',w:[['あとね','ato ne'],['てんじょうが','tenjou ga'],['たかかった','takakatta']]},
+ {a:1004.2,b:1006.5,ko:'나는 천장 높은 곳을 진짜 좋아해서',w:[['わたし','watashi'],['てんじょう','tenjou'],['たかい','takai'],['ばしょが','basho ga'],['すごい','sugoi'],['すきだから','suki da kara']]},
+ {a:1006.5,b:1008.3,ko:'여기서 매일 작업하고 싶어',w:[['ここで','koko de'],['まいにち','mainichi'],['さぎょう','sagyou'],['してたい','shitetai']]}
+]};
+const ME=3, SLOW=.75, MY_RATE=.5, END=S.L[S.L.length-1].b+.25;
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyExkEh-f8MVxlYVNqh_TGXxmmWKblC1PKfJp8IUs_fA4RrLO6Pl09x_meunSPFrL60/exec';
+const log=(key,val,extra)=>{fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ev:[{at:new Date().toISOString(),vid:S.v+'~04',line:ME,kind:'try3',key,val,extra:extra||''}]})}).catch(()=>{})};
+
+const $=id=>document.getElementById(id);
+const words=(l,hideFrom=99)=>`<div class="ja">${l.w.map(([k,r],i)=>`<ruby class="${i>=hideFrom?'blank':''}">${k}<rt>${r}</rt></ruby>`).join('<wbr>')}</div>`;
+const laps=n=>[...$('laps').children].forEach((e,i)=>{e.className=i+1===n?'on':i+1<n?'done':''});
+function foot(list){const f=$('foot');f.innerHTML='';f.className='foot'+(list.length===2?' two':'');
+ list.forEach(([t,fn,pri])=>{const b=document.createElement('button');b.className='btn'+(pri?' pri':'');b.textContent=t;b.onclick=fn;f.append(b)})}
+
+/* 플레이어. 유튜브가 알려 주는 시각은 띄엄띄엄 와서 그 사이는 직접 이어 셈 */
+let player=null,ready=false,run=null,rate=1,muted=false,rep=-1,repAt=0;
+function clock(){const t=player.getCurrentTime(),n=performance.now();if(t!==rep){rep=t;repAt=n;return t}
+ return player.getPlayerState()===1?t+Math.min(.5,(n-repAt)/1000*rate):t}
+function setRate(r){if(rate===r)return;const t=clock();rate=r;player.setPlaybackRate(r);rep=t;repAt=performance.now()}
+function setMute(m){if(muted===m)return;muted=m;m?player.mute():player.unMute()}
+function play(from,to,r,onTick,onDone){run=null;setMute(false);setRate(r);player.seekTo(from,true);player.playVideo();
+ run={from,to,onTick,onDone,live:false,want:performance.now()}}
+function halt(){run=null;setMute(false);setRate(1);$('cover').classList.remove('on');try{player.pauseVideo()}catch(e){}}
+setInterval(()=>{const r=run;if(!r||!ready)return;const t=clock(),s=player.getPlayerState();
+ /* 옮겨 간 자리에서 실제로 돌기 시작한 뒤부터 셈 */
+ if(!r.live){if(s===1&&t>=r.from-.6&&t<r.to)r.live=true;else return}
+ /* 소리를 다시 켤 때 멈추는 브라우저가 있어 이어서 틂(사용자가 직접 멈춘 것은 그대로) */
+ if(s===2&&r.resume&&performance.now()-r.resume<900){player.playVideo()}
+ if(t>=r.to){run=null;halt();r.onDone();return}
+ r.onTick(t)},50);
+const lineAt=t=>{let c=0;S.L.forEach((l,i)=>{if(t>=l.a-.12)c=i});return c};
+
+/* 화면 */
+function home(){halt();laps(0);
+ $('stage').innerHTML=`<p class="cue">${S.t}</p><p class="ko">그냥 보고, 겹쳐 말하고,<br>한마디는 내가 해요</p>`;
+ foot([['▶ 시작',lap1,true]]);if(!ready){const b=$('foot').firstChild;b.disabled=true;b.textContent='영상 여는 중'}}
+function lap1(){laps(1);let c=-1;log('lap',1);
+ play(S.a,END,1,t=>{const i=lineAt(t);if(i!==c){c=i;$('stage').innerHTML=`<p class="cue">뜻만 보면서 들어요</p><p class="ko">${S.L[i].ko}</p>`}},ask1);
+ $('stage').innerHTML='<p class="cue">뜻만 보면서 들어요</p>';foot([['겹치기로 ›',ask1]])}
+function ask1(){halt();laps(2);
+ $('stage').innerHTML='<p class="cue">이번엔 조금 느리게 나와요</p><p class="ko">소리 없이 입 모양으로<br>같이 따라 해요</p>';
+ foot([['다시 듣기',lap1],['▶ 겹치기',lap2,true]])}
+function lap2(){laps(2);let c=-1;log('lap',2);
+ play(S.L[0].a-.6,END,SLOW,t=>{const i=lineAt(t);if(i!==c){c=i;$('stage').innerHTML=words(S.L[i])+`<p class="ko small">${S.L[i].ko}</p>`}},ask2);
+ $('stage').innerHTML='<p class="cue">입 모양으로 같이</p>';foot([['내 대사로 ›',ask2]])}
+function ask2(){halt();laps(3);const l=S.L[ME];
+ $('stage').innerHTML=`<p class="cue me">내가 할 말</p>${words(l)}<p class="ko small">${l.ko}</p>`;
+ foot([['소리 듣기',()=>play(l.a-.1,l.b+.15,1,()=>{},()=>{})],['▶ 해 보기',()=>lap3(0),true]])}
+/* hint: 앞에서부터 보여 줄 낱말 수 */
+function lap3(hint){laps(3);let c=-1,in_=false,out=false;const l=S.L[ME];log('lap',3,'hint='+hint);
+ play(S.L[Math.max(0,ME-2)].a-.1,END,1,t=>{
+  /* 한 번 들어가고 한 번만 나옴(시각이 조금 되돌아와도 깜빡이지 않게) */
+  if(!in_&&t>=l.a-.08)in_=true;if(in_&&t>=l.b)out=true;const mine=in_&&!out;const i=mine?ME:out?Math.max(ME+1,lineAt(t)):Math.min(ME-1,lineAt(t));
+  if(mine!==muted){setMute(mine);setRate(mine?MY_RATE:1);if(!mine&&run)run.resume=performance.now()}
+  $('cover').classList.toggle('on',!out&&t>=l.a-.3); /* 영상에 박힌 자막이 답을 먼저 보여 주지 않게 */
+  if(i!==c){c=i;$('stage').innerHTML=mine
+    ?`<p class="cue me">지금 말해요</p>${hint?words(l,hint):''}<p class="ko${hint?' small':''}">${l.ko}</p><div class="time"><i id="bar"></i></div>`
+    :`<p class="cue${i===ME-1?' me':''}">${i===ME-1?'다음이 내 차례':i>ME?'이어서 들어요':'듣다가 끼어들어요'}</p>${words(S.L[i])}<p class="ko small">${S.L[i].ko}</p>`}
+  if(mine){const b=$('bar');if(b)b.style.transform=`scaleX(${Math.max(0,(l.b-t)/(l.b-l.a))})`}
+ },ask3);
+ $('stage').innerHTML='<p class="cue">듣다가 끼어들어요</p>';foot([['그만하기',ask2]])}
+function ask3(){halt();const l=S.L[ME];
+ $('stage').innerHTML=`<p class="cue">원래는 이렇게 말했어요</p>${words(l)}<p class="ko small">${l.ko}</p>`;
+ foot([['한 번 더',()=>{log('said',0);lap3(1)}],['말이 나왔어요',()=>{log('said',1);fin()},true]]);
+ play(l.a-.1,l.b+.15,1,()=>{},()=>{})}
+function fin(){halt();laps(4);
+ $('stage').innerHTML='<p class="cue">여기까지예요</p><p class="ko">이 방식, 어땠는지<br>대화창에 한마디만 줘요</p>';
+ foot([['처음부터 다시',home]])}
+
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:S.v,playerVars:{playsinline:1,rel:0,start:S.a,cc_load_policy:0},events:{onReady:()=>{ready=true;home()},onError:()=>{$('stage').innerHTML='<p class="ko">영상이 안 열려요</p>';foot([])}}})};
+const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+home();
+window.__t={get player(){return player},get muted(){return muted},get rate(){return rate}};
+}
+</script>
+</body>
+</html>
+<!-- hub-spec: hub/1 -->
