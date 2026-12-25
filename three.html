@@ -114,7 +114,8 @@ function lap3(hint){laps(3);let c=-1,in_=false,out=false;const l=S.L[ME];log('la
  play(S.L[Math.max(0,ME-2)].a-.1,END,1,t=>{
   /* 한 번 들어가고 한 번만 나옴(시각이 조금 되돌아와도 깜빡이지 않게) */
   if(!in_&&t>=l.a-.08)in_=true;if(in_&&t>=l.b)out=true;const mine=in_&&!out;const i=mine?ME:out?Math.max(ME+1,lineAt(t)):Math.min(ME-1,lineAt(t));
-  if(mine!==muted){setMute(mine);setRate(mine?MY_RATE:1);$('cover').classList.toggle('on',mine);if(!mine&&run)run.resume=performance.now()}
+  if(mine!==muted){setMute(mine);setRate(mine?MY_RATE:1);if(!mine&&run)run.resume=performance.now()}
+  $('cover').classList.toggle('on',!out&&t>=l.a-.3); /* 영상에 박힌 자막이 답을 먼저 보여 주지 않게 */
   if(i!==c){c=i;$('stage').innerHTML=mine
     ?`<p class="cue me">지금 말해요</p>${hint?words(l,hint):''}<p class="ko${hint?' small':''}">${l.ko}</p><div class="time"><i id="bar"></i></div>`
     :`<p class="cue${i===ME-1?' me':''}">${i===ME-1?'다음이 내 차례':i>ME?'이어서 들어요':'듣다가 끼어들어요'}</p>${words(S.L[i])}<p class="ko small">${S.L[i].ko}</p>`}
